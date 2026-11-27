@@ -7,25 +7,32 @@
   <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 160 }}">
   <meta property="og:title" content="{{ page.title | default: site.title }}">
   <meta property="og:description" content="{{ site.description }}">
-  <meta property="og:image" content="{{ '/assets/logo.png' | absolute_url }}">
-  <link rel="icon" href="{{ '/assets/logo.png' | relative_url }}">
+  <meta property="og:image" content="https://img.youtube.com/vi/{{ site.video }}/maxresdefault.jpg">
+  <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/logo.png' | relative_url }}" alt="ViceRoom"></a>
-    <nav>
-      <a href="{{ '/#descargar' | relative_url }}">Descargar</a>
-      <a href="{{ '/#jugar' | relative_url }}">Jugar con amigos</a>
-      <a href="{{ '/blog/' | relative_url }}">Blog</a>
-    </nav>
+    <div class="wrap">
+      <a class="brand" href="{{ '/' | relative_url }}">Vice<span>Room</span></a>
+      <nav>
+        <a href="{{ '/#juego' | relative_url }}">El juego</a>
+        <a href="{{ '/#empezar' | relative_url }}">Cómo empezar</a>
+        <a href="{{ '/blog/' | relative_url }}">Blog</a>
+        <a class="nav-cta" href="{{ '/#descargar' | relative_url }}">Descargar</a>
+      </nav>
+    </div>
   </header>
-  <main>
-    {{ content }}
-  </main>
+
+  {{ content }}
+
   <footer>
-    <p>ViceRoom · proyecto en desarrollo · <a href="https://github.com/{{ site.repo }}/releases">todas las versiones</a></p>
+    <div class="wrap">
+      <span>© {{ site.time | date: "%Y" }} ViceRoom · Juego en desarrollo</span>
+      <span><a href="https://github.com/{{ site.repo }}/releases">Todas las versiones</a></span>
+    </div>
   </footer>
+
   <script>
     // Versión, fecha y tamaño de la última release (API pública de GitHub)
     (function () {
@@ -37,7 +44,7 @@
           if (!rel) return;
           var zip = (rel.assets || []).filter(function (a) { return /windows\.zip$/.test(a.name); })[0];
           var date = new Date(rel.published_at).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
-          var txt = 'Versión ' + rel.tag_name.replace(/^v/, '') + ' · ' + date + (zip ? ' · ' + Math.round(zip.size / 1048576) + ' MB' : '');
+          var txt = 'Versión ' + rel.tag_name.replace(/^v/, '') + ' · ' + date + (zip ? ' · ' + Math.round(zip.size / 1048576) + ' MB' : '') + ' · Windows 10/11 (64 bits)';
           els.forEach(function (e) { e.textContent = txt; });
         })
         .catch(function () {});

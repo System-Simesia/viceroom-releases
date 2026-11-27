@@ -1,58 +1,103 @@
 ---
 layout: default
 ---
-<section class="hero">
-  <img class="hero-logo" src="{{ '/assets/logo.png' | relative_url }}" alt="ViceRoom">
-  <p class="tagline">Un club retro-neón en 3D para quedar con tus amigos.<br>Abre tu sala, pásales la dirección y nos vemos en la barra.</p>
-  <div id="descargar" class="download">
-    <a class="btn" href="https://github.com/{{ site.repo }}/releases/latest/download/ViceRoom-windows.zip">Descargar para Windows</a>
-    <p class="release" data-release>Última versión · Windows 10/11 (64 bits)</p>
+{% capture download_url %}https://github.com/{{ site.repo }}/releases/latest/download/ViceRoom-windows.zip{% endcapture %}
+{% capture download_icon %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>{% endcapture %}
+
+<section class="hero" id="descargar">
+  <div class="wrap">
+    <p class="eyebrow">Multijugador · Windows</p>
+    <h1>Tu club para quedar con los amigos, sin salir de casa</h1>
+    <p class="lead">Abre tu propio local en 3D, invita a tus amigos y pasad la noche entre partidas de billar, dardos o póker, una copa en la barra y un vídeo en el cine.</p>
+    <div class="actions">
+      <a class="btn" href="{{ download_url }}">{{ download_icon }} Descargar gratis</a>
+      <a class="btn btn-ghost" href="#empezar">Cómo jugar con amigos</a>
+    </div>
+    <p class="release" data-release>Windows 10/11 (64 bits)</p>
+
+    <div class="video">
+      <iframe src="https://www.youtube-nocookie.com/embed/{{ site.video }}?rel=0&modestbranding=1"
+        title="ViceRoom · vídeo del juego" loading="lazy"
+        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
   </div>
 </section>
 
-<section class="grid">
-  <div class="card c-cyan"><h3>Mesas de juego</h3><p>Billar de bola 8, dardos 501, póker, futbolín, ajedrez y parchís.</p></div>
-  <div class="card c-magenta"><h3>Máquinas</h3><p>Pinballs y recreativas con sus récords.</p></div>
-  <div class="card c-amber"><h3>Discoteca y cine</h3><p>Pista con DJ, y vídeos de YouTube en la pantalla del cine y en la tele.</p></div>
-  <div class="card c-green"><h3>Tu local, tu estilo</h3><p>Personaliza tu personaje y elige o diseña la distribución del club.</p></div>
+<section class="section" id="juego">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Todo un local para vosotros</h2>
+      <p>Una sala principal con barra y camarero, una discoteca y un cine. Cada rincón tiene algo que hacer.</p>
+    </div>
+    <div class="features">
+      <div class="feature"><span class="num">01</span><h3>Mesas de juego</h3><p>Billar de bola 8 con física real, dardos 501, póker, futbolín, ajedrez y parchís.</p></div>
+      <div class="feature"><span class="num">02</span><h3>Máquinas</h3><p>Pinballs y recreativas, cada una con su tabla de récords.</p></div>
+      <div class="feature"><span class="num">03</span><h3>La barra</h3><p>Siéntate en un taburete, pide algo al camarero y charla con quien esté por allí.</p></div>
+      <div class="feature"><span class="num">04</span><h3>Discoteca</h3><p>Pista de baile con su DJ y su música, sincronizada para todos.</p></div>
+      <div class="feature"><span class="num">05</span><h3>Cine y tele</h3><p>Poned un vídeo de YouTube y vedlo todos a la vez en la pantalla grande.</p></div>
+      <div class="feature"><span class="num">06</span><h3>A tu manera</h3><p>Crea tu personaje y elige o diseña la distribución del local.</p></div>
+    </div>
+  </div>
 </section>
 
 {% assign capturas = site.static_files | where_exp: "f", "f.path contains '/assets/capturas/'" %}
 {% if capturas.size > 0 %}
-<section>
-  <h2>Capturas</h2>
-  <div class="shots">
-    {% for f in capturas %}<a href="{{ f.path | relative_url }}"><img src="{{ f.path | relative_url }}" alt="Captura de ViceRoom" loading="lazy"></a>{% endfor %}
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>Capturas</h2></div>
+    <div class="shots">
+      {% for f in capturas %}<a href="{{ f.path | relative_url }}"><img src="{{ f.path | relative_url }}" alt="Captura de ViceRoom" loading="lazy"></a>{% endfor %}
+    </div>
   </div>
 </section>
 {% endif %}
 
-<section class="two">
-  <div>
-    <h2>Instalar</h2>
-    <ol>
-      <li>Descarga el <strong>.zip</strong> y descomprímelo donde quieras.</li>
-      <li>Abre <strong>ViceRoom.exe</strong>. Si Windows dice «Windows protegió su PC», pulsa <em>Más información → Ejecutar de todas formas</em>.</li>
-      <li>Ya está. El juego se <strong>actualiza solo</strong>: cuando haya versión nueva verás «Reiniciar para actualizar» en el menú.</li>
-    </ol>
-  </div>
-  <div id="jugar">
-    <h2>Jugar con amigos</h2>
-    <ol>
-      <li>Instalad todos <a href="https://www.radmin-vpn.com/es/">Radmin VPN</a> (gratis) y uníos a la misma red.</li>
-      <li>Quien hace de anfitrión: <em>Iniciar partida → Abrir nueva sala</em> (y <em>Permitir</em> en el cortafuegos).</li>
-      <li>Los demás: <em>Unirse a una sala</em> con la IP de Radmin del anfitrión (empieza por 26.) y el puerto <strong>8910</strong>.</li>
-      <li>Tenéis que tener la misma versión (se ve abajo a la derecha del menú).</li>
-    </ol>
+<section class="section" id="empezar">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Cómo empezar</h2>
+      <p>Sin instaladores ni cuentas. Se descarga una vez y se actualiza solo.</p>
+    </div>
+    <div class="steps">
+      <div class="panel">
+        <h3>Instalar</h3>
+        <ol>
+          <li>Descarga el <strong>.zip</strong> y descomprímelo en cualquier carpeta.</li>
+          <li>Abre <strong>ViceRoom.exe</strong>. Si Windows avisa con «Windows protegió su PC», pulsa <em>Más información</em> y después <em>Ejecutar de todas formas</em>.</li>
+          <li>Cuando haya una versión nueva, el juego la descarga y te ofrece <em>Reiniciar para actualizar</em>.</li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h3>Jugar con amigos</h3>
+        <ol>
+          <li>Instalad todos <a href="https://www.radmin-vpn.com/es/">Radmin VPN</a> (gratuito) y uníos a la misma red.</li>
+          <li>El anfitrión abre la sala: <em>Iniciar partida → Abrir nueva sala</em>, y permite el acceso en el cortafuegos.</li>
+          <li>Los demás entran en <em>Unirse a una sala</em> con la IP de Radmin del anfitrión y el puerto <strong>8910</strong>.</li>
+        </ol>
+      </div>
+    </div>
   </div>
 </section>
 
-<section>
-  <h2>Novedades</h2>
-  <ul class="posts">
-    {% for post in site.posts limit: 5 %}
-    <li><a href="{{ post.url | relative_url }}"><span class="date">{{ post.date | date: "%d/%m/%Y" }}</span> {{ post.title }}</a></li>
-    {% endfor %}
-  </ul>
-  <p><a href="{{ '/blog/' | relative_url }}">Ver todo el blog →</a></p>
+{% if site.posts.size > 0 %}
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>Novedades</h2></div>
+    <ul class="posts">
+      {% for post in site.posts limit: 4 %}
+      <li><a href="{{ post.url | relative_url }}"><span class="date">{{ post.date | date: "%d/%m/%Y" }}</span><span>{{ post.title }}</span></a></li>
+      {% endfor %}
+    </ul>
+    <a class="more" href="{{ '/blog/' | relative_url }}">Ver todas las entradas →</a>
+  </div>
+</section>
+{% endif %}
+
+<section class="cta">
+  <div class="wrap">
+    <h2>¿Montamos la noche?</h2>
+    <a class="btn" href="{{ download_url }}">{{ download_icon }} Descargar ViceRoom</a>
+    <p class="release" data-release>Windows 10/11 (64 bits)</p>
+  </div>
 </section>

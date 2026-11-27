@@ -6,6 +6,8 @@ lang: es
 # Repositorio de GitHub donde están la web y las versiones del juego ("usuario/repositorio")
 repo: System-Simesia/viceroom-releases
 # Dirección de la web: https://System-Simesia.github.io/viceroom-releases
+# Vídeo de YouTube de la portada (solo el identificador)
+video: "l9QxADt3afk"
 baseurl: /viceroom-releases
 url: https://System-Simesia.github.io
 
