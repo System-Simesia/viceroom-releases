@@ -1,0 +1,58 @@
+---
+layout: default
+---
+<section class="hero">
+  <img class="hero-logo" src="{{ '/assets/logo.png' | relative_url }}" alt="ViceRoom">
+  <p class="tagline">Un club retro-neón en 3D para quedar con tus amigos.<br>Abre tu sala, pásales la dirección y nos vemos en la barra.</p>
+  <div id="descargar" class="download">
+    <a class="btn" href="https://github.com/{{ site.repo }}/releases/latest/download/ViceRoom-windows.zip">Descargar para Windows</a>
+    <p class="release" data-release>Última versión · Windows 10/11 (64 bits)</p>
+  </div>
+</section>
+
+<section class="grid">
+  <div class="card c-cyan"><h3>Mesas de juego</h3><p>Billar de bola 8, dardos 501, póker, futbolín, ajedrez y parchís.</p></div>
+  <div class="card c-magenta"><h3>Máquinas</h3><p>Pinballs y recreativas con sus récords.</p></div>
+  <div class="card c-amber"><h3>Discoteca y cine</h3><p>Pista con DJ, y vídeos de YouTube en la pantalla del cine y en la tele.</p></div>
+  <div class="card c-green"><h3>Tu local, tu estilo</h3><p>Personaliza tu personaje y elige o diseña la distribución del club.</p></div>
+</section>
+
+{% assign capturas = site.static_files | where_exp: "f", "f.path contains '/assets/capturas/'" %}
+{% if capturas.size > 0 %}
+<section>
+  <h2>Capturas</h2>
+  <div class="shots">
+    {% for f in capturas %}<a href="{{ f.path | relative_url }}"><img src="{{ f.path | relative_url }}" alt="Captura de ViceRoom" loading="lazy"></a>{% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="two">
+  <div>
+    <h2>Instalar</h2>
+    <ol>
+      <li>Descarga el <strong>.zip</strong> y descomprímelo donde quieras.</li>
+      <li>Abre <strong>ViceRoom.exe</strong>. Si Windows dice «Windows protegió su PC», pulsa <em>Más información → Ejecutar de todas formas</em>.</li>
+      <li>Ya está. El juego se <strong>actualiza solo</strong>: cuando haya versión nueva verás «Reiniciar para actualizar» en el menú.</li>
+    </ol>
+  </div>
+  <div id="jugar">
+    <h2>Jugar con amigos</h2>
+    <ol>
+      <li>Instalad todos <a href="https://www.radmin-vpn.com/es/">Radmin VPN</a> (gratis) y uníos a la misma red.</li>
+      <li>Quien hace de anfitrión: <em>Iniciar partida → Abrir nueva sala</em> (y <em>Permitir</em> en el cortafuegos).</li>
+      <li>Los demás: <em>Unirse a una sala</em> con la IP de Radmin del anfitrión (empieza por 26.) y el puerto <strong>8910</strong>.</li>
+      <li>Tenéis que tener la misma versión (se ve abajo a la derecha del menú).</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <h2>Novedades</h2>
+  <ul class="posts">
+    {% for post in site.posts limit: 5 %}
+    <li><a href="{{ post.url | relative_url }}"><span class="date">{{ post.date | date: "%d/%m/%Y" }}</span> {{ post.title }}</a></li>
+    {% endfor %}
+  </ul>
+  <p><a href="{{ '/blog/' | relative_url }}">Ver todo el blog →</a></p>
+</section>

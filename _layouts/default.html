@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 160 }}">
+  <meta property="og:title" content="{{ page.title | default: site.title }}">
+  <meta property="og:description" content="{{ site.description }}">
+  <meta property="og:image" content="{{ '/assets/logo.png' | absolute_url }}">
+  <link rel="icon" href="{{ '/assets/logo.png' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/logo.png' | relative_url }}" alt="ViceRoom"></a>
+    <nav>
+      <a href="{{ '/#descargar' | relative_url }}">Descargar</a>
+      <a href="{{ '/#jugar' | relative_url }}">Jugar con amigos</a>
+      <a href="{{ '/blog/' | relative_url }}">Blog</a>
+    </nav>
+  </header>
+  <main>
+    {{ content }}
+  </main>
+  <footer>
+    <p>ViceRoom · proyecto en desarrollo · <a href="https://github.com/{{ site.repo }}/releases">todas las versiones</a></p>
+  </footer>
+  <script>
+    // Versión, fecha y tamaño de la última release (API pública de GitHub)
+    (function () {
+      var els = document.querySelectorAll('[data-release]');
+      if (!els.length) return;
+      fetch('https://api.github.com/repos/{{ site.repo }}/releases/latest')
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (rel) {
+          if (!rel) return;
+          var zip = (rel.assets || []).filter(function (a) { return /windows\.zip$/.test(a.name); })[0];
+          var date = new Date(rel.published_at).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+          var txt = 'Versión ' + rel.tag_name.replace(/^v/, '') + ' · ' + date + (zip ? ' · ' + Math.round(zip.size / 1048576) + ' MB' : '');
+          els.forEach(function (e) { e.textContent = txt; });
+        })
+        .catch(function () {});
+    })();
+  </script>
+</body>
+</html>

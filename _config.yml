@@ -1,0 +1,17 @@
+# Web de ViceRoom (GitHub Pages la construye sola con Jekyll al subir los cambios).
+title: ViceRoom
+description: Club retro-neón en 3D para quedar con tus amigos: billar, dardos, póker, futbolín, pinball, discoteca y cine.
+lang: es
+
+# Repositorio de GitHub donde están la web y las versiones del juego ("usuario/repositorio")
+repo: System-Simesia/viceroom-releases
+# Dirección de la web: https://System-Simesia.github.io/viceroom-releases
+baseurl: /viceroom-releases
+url: https://System-Simesia.github.io
+
+permalink: /blog/:year/:month/:day/:title/
+timezone: Europe/Madrid
+exclude:
+  - README.md
+  - NUEVA_ENTRADA.md
+  - subir_web.bat
