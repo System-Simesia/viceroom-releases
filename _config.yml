@@ -1,6 +1,6 @@
 # Web de ViceRoom (GitHub Pages la construye sola con Jekyll al subir los cambios).
 title: ViceRoom
-description: Club retro-neón en 3D para quedar con tus amigos: billar, dardos, póker, futbolín, pinball, discoteca y cine.
+description: "Club retro-neón en 3D para quedar con tus amigos: billar, dardos, póker, futbolín, pinball, discoteca y cine."
 lang: es
 
 # Repositorio de GitHub donde están la web y las versiones del juego ("usuario/repositorio")
