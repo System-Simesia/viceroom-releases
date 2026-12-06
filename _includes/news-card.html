@@ -1,0 +1,11 @@
+{%- comment -%} Tarjeta de una entrada: post = la entrada, latest = destacada {%- endcomment -%}
+<a class="news-card{% if include.latest %} latest{% endif %}" href="{{ include.post.url | relative_url }}">
+  <div class="meta">
+    {% if include.latest %}<span class="tag new">Lo último</span>{% endif %}
+    {% if include.post.version %}<span class="tag">v{{ include.post.version }}</span>{% endif %}
+    <span class="date">{{ include.post.date | date: "%d/%m/%Y" }}</span>
+  </div>
+  <h3>{{ include.post.title }}</h3>
+  <div class="excerpt">{{ include.post.excerpt | strip_html | truncate: 260 }}</div>
+  <span class="read">Leer más →</span>
+</a>

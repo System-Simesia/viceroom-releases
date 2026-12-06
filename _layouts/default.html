@@ -8,17 +8,23 @@
   <meta property="og:title" content="{{ page.title | default: site.title }}">
   <meta property="og:description" content="{{ site.description }}">
   <meta property="og:image" content="https://img.youtube.com/vi/{{ site.video }}/maxresdefault.jpg">
-  <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <meta name="theme-color" content="#05060d">
+  <link rel="icon" href="{{ '/assets/favicon.png' | relative_url }}" type="image/png">
+  <link rel="apple-touch-icon" href="{{ '/assets/apple-touch-icon.png' | relative_url }}">
+  <link rel="preload" href="{{ '/assets/fonts/ScienceGothic.woff' | relative_url }}" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
 </head>
 <body>
   <header class="top">
     <div class="wrap">
-      <a class="brand" href="{{ '/' | relative_url }}">Vice<span>Room</span></a>
+      <a class="brand" href="{{ '/' | relative_url }}" aria-label="ViceRoom">
+        <img class="icon" src="{{ '/assets/icon.png' | relative_url }}" alt="">
+        <img class="name" src="{{ '/assets/logo.png' | relative_url }}" alt="ViceRoom">
+      </a>
       <nav>
         <a href="{{ '/#juego' | relative_url }}">El juego</a>
         <a href="{{ '/#empezar' | relative_url }}">Cómo empezar</a>
-        <a href="{{ '/blog/' | relative_url }}">Blog</a>
+        <a href="{{ '/blog/' | relative_url }}">Novedades</a>
         <a class="nav-cta" href="{{ '/#descargar' | relative_url }}">Descargar</a>
       </nav>
     </div>
@@ -28,7 +34,7 @@
 
   <footer>
     <div class="wrap">
-      <span>© {{ site.time | date: "%Y" }} ViceRoom · Juego en desarrollo</span>
+      <a class="brand" href="{{ '/' | relative_url }}"><img class="icon" src="{{ '/assets/icon.png' | relative_url }}" alt=""> <span>© {{ site.time | date: "%Y" }} ViceRoom · Juego en desarrollo</span></a>
       <span><a href="https://github.com/{{ site.repo }}/releases">Todas las versiones</a></span>
     </div>
   </footer>

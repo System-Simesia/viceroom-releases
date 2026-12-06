@@ -6,8 +6,9 @@ layout: default
 
 <section class="hero" id="descargar">
   <div class="wrap">
+    <img class="logo" src="{{ '/assets/logo.png' | relative_url }}" alt="ViceRoom">
     <p class="eyebrow">Multijugador · Windows</p>
-    <h1>Tu club para quedar con los amigos, sin salir de casa</h1>
+    <h1>Tu club para quedar con los amigos, <em>sin salir de casa</em></h1>
     <p class="lead">Abre tu propio local en 3D, invita a tus amigos y pasad la noche entre partidas de billar, dardos o póker, una copa en la barra y un vídeo en el cine.</p>
     <div class="actions">
       <a class="btn" href="{{ download_url }}">{{ download_icon }} Descargar gratis</a>
@@ -28,11 +29,12 @@ layout: default
   <div class="wrap">
     <div class="section-head">
       <h2>Todo un local para vosotros</h2>
+      <div class="neon-line"></div>
       <p>Una sala principal con barra y camarero, una discoteca y un cine. Cada rincón tiene algo que hacer.</p>
     </div>
     <div class="features">
       <div class="feature"><span class="num">01</span><h3>Mesas de juego</h3><p>Billar de bola 8 con física real, dardos 501, póker, futbolín, ajedrez y parchís.</p></div>
-      <div class="feature"><span class="num">02</span><h3>Máquinas</h3><p>Pinballs y recreativas, cada una con su tabla de récords.</p></div>
+      <div class="feature"><span class="num">02</span><h3>Recreativas y pinball</h3><p>Recreativas con emulador para jugar clásicos arcade con amigos en la misma máquina, pinballs, skee-ball y más.</p></div>
       <div class="feature"><span class="num">03</span><h3>La barra</h3><p>Siéntate en un taburete, pide algo al camarero y charla con quien esté por allí.</p></div>
       <div class="feature"><span class="num">04</span><h3>Discoteca</h3><p>Pista de baile con su DJ y su música, sincronizada para todos.</p></div>
       <div class="feature"><span class="num">05</span><h3>Cine y tele</h3><p>Poned un vídeo de YouTube y vedlo todos a la vez en la pantalla grande.</p></div>
@@ -45,7 +47,7 @@ layout: default
 {% if capturas.size > 0 %}
 <section class="section">
   <div class="wrap">
-    <div class="section-head"><h2>Capturas</h2></div>
+    <div class="section-head"><h2>Capturas</h2><div class="neon-line"></div></div>
     <div class="shots">
       {% for f in capturas %}<a href="{{ f.path | relative_url }}"><img src="{{ f.path | relative_url }}" alt="Captura de ViceRoom" loading="lazy"></a>{% endfor %}
     </div>
@@ -57,6 +59,7 @@ layout: default
   <div class="wrap">
     <div class="section-head">
       <h2>Cómo empezar</h2>
+      <div class="neon-line"></div>
       <p>Sin instaladores ni cuentas. Se descarga una vez y se actualiza solo.</p>
     </div>
     <div class="steps">
@@ -81,21 +84,24 @@ layout: default
 </section>
 
 {% if site.posts.size > 0 %}
-<section class="section">
+<section class="section" id="novedades">
   <div class="wrap">
-    <div class="section-head"><h2>Novedades</h2></div>
-    <ul class="posts">
-      {% for post in site.posts limit: 4 %}
-      <li><a href="{{ post.url | relative_url }}"><span class="date">{{ post.date | date: "%d/%m/%Y" }}</span><span>{{ post.title }}</span></a></li>
-      {% endfor %}
-    </ul>
-    <a class="more" href="{{ '/blog/' | relative_url }}">Ver todas las entradas →</a>
+    <div class="section-head">
+      <h2>Novedades</h2>
+      <div class="neon-line"></div>
+      <p>Lo que va entrando en cada versión. El juego se actualiza solo desde el menú.</p>
+    </div>
+    <div class="news">
+      {% for post in site.posts limit: 3 %}{% include news-card.html post=post latest=forloop.first %}{% endfor %}
+    </div>
+    <a class="more" href="{{ '/blog/' | relative_url }}">Ver todas las novedades →</a>
   </div>
 </section>
 {% endif %}
 
 <section class="cta">
   <div class="wrap">
+    <img src="{{ '/assets/icon.png' | relative_url }}" alt="">
     <h2>¿Montamos la noche?</h2>
     <a class="btn" href="{{ download_url }}">{{ download_icon }} Descargar ViceRoom</a>
     <p class="release" data-release>Windows 10/11 (64 bits)</p>

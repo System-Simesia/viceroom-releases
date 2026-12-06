@@ -1,15 +1,12 @@
 ---
 layout: default
-title: Blog
+title: Novedades
 ---
 <section class="wrap page">
   <p class="eyebrow">Diario de desarrollo</p>
   <h1>Novedades de ViceRoom</h1>
-  {% for post in site.posts %}
-  <article class="entry">
-    <p class="meta">{{ post.date | date: "%d/%m/%Y" }}{% if post.version %} · versión {{ post.version }}{% endif %}</p>
-    <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
-    {{ post.excerpt }}
-  </article>
-  {% endfor %}
+  <div class="neon-line"></div>
+  <div class="news">
+    {% for post in site.posts %}{% include news-card.html post=post latest=forloop.first %}{% endfor %}
+  </div>
 </section>
