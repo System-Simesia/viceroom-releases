@@ -1,0 +1,172 @@
+---
+layout: default
+title: Diario de desarrollo
+---
+{% assign img = '/assets/diario/' | relative_url %}
+{% assign cap = '/assets/capturas/' | relative_url %}
+<section class="wrap page diary">
+  <p class="eyebrow">Bitácora</p>
+  <h1>Diario de desarrollo</h1>
+  <div class="neon-line"></div>
+  <p class="intro">Cómo ha ido creciendo ViceRoom, de la primera barra con un taco de billar a un club entero con cine,
+    discoteca, recreativas y editor de locales. Arriba, lo más reciente.</p>
+
+  <div class="stats">
+    <div class="stat"><b>6 nov</b><span>empieza el proyecto</span></div>
+    <div class="stat"><b>2</b><span>versiones publicadas</span></div>
+    <div class="stat"><b>12+</b><span>juegos y minijuegos</span></div>
+    <div class="stat"><b>1.356</b><span>pruebas automáticas</span></div>
+  </div>
+
+  <div class="timeline">
+
+    <div class="tl-item release">
+      <div class="when"><span class="tag new">Versión 0.4.0</span><span class="date">6 de diciembre</span></div>
+      <h2>Versión 0.4.0 y un local con materiales reales</h2>
+      <ul>
+        <li><strong>Materiales nuevos:</strong> once paredes y una veintena de suelos con texturas de alta calidad y relieve
+          (ladrillo, piedra, estuco, tarimas, baldosas, terrazo…), alfombras de tela de verdad y friso de madera a elegir por sala.</li>
+        <li><strong>Más ligero:</strong> la actualización pasa de casi 2 GB a 868 MB.</li>
+        <li><strong>Actualizador más listo:</strong> si una versión necesita archivos nuevos junto al juego, te avisa de que
+          descargues el juego completo.</li>
+        <li><strong>Web renovada</strong> con el logo, el icono y los colores oficiales, y este diario.</li>
+      </ul>
+      <figure class="shot"><img src="{{ cap }}01-barra.jpg" alt="La barra de ViceRoom con Rico, el camarero" loading="lazy">
+        <figcaption>La barra, con Rico el camarero y los clientes habituales.</figcaption></figure>
+    </div>
+
+    <div class="tl-item">
+      <div class="when"><span class="tag">Luz y rendimiento</span><span class="date">5 de diciembre</span></div>
+      <h2>Sombras de verdad y treinta recreativas a la vez</h2>
+      <ul>
+        <li><strong>Iluminación nueva:</strong> focos de techo con sombra, luz rebotada en el techo y las paredes, y
+          desperfectos sutiles (suciedad, grietas, desgaste del suelo) para que el local parezca vivido.</li>
+        <li><strong>Recreativas:</strong> con treinta máquinas encendidas, de 24 a más de 120 FPS. Las máquinas libres
+          enseñan la demo de su juego con sonido, y solo suena la que tienes delante.</li>
+        <li><strong>Arranque más rápido:</strong> el local se crea en 5,6 s, antes 9,1 s, y el editor abre en la mitad de tiempo.</li>
+      </ul>
+    </div>
+
+    <div class="tl-item">
+      <div class="when"><span class="tag">Recreativas</span><span class="date">3 y 4 de diciembre</span></div>
+      <h2>Recreativas de verdad, con emulador propio</h2>
+      <ul>
+        <li><strong>Emulador integrado:</strong> dos motores arcade. Cada jugador pone sus propias ROMs en
+          <code>Documentos\ViceRoom\ROMs</code>.</li>
+        <li><strong>Con amigos:</strong> hasta cuatro en la misma máquina, y varias máquinas funcionando a la vez.</li>
+        <li><strong>Selector a pantalla completa</strong> con fichas en español e imágenes de cada juego.</li>
+        <li><strong>Mueble nuevo</strong> de 1,90 m con pantalla curva y vinilos distintos según el juego asignado a cada máquina.</li>
+      </ul>
+      <figure class="shot"><img src="{{ img }}recreativas-antiguas.jpg" alt="Las primeras recreativas del local" loading="lazy">
+        <figcaption>Así eran las primeras recreativas, con juegos propios. Desde diciembre ejecutan clásicos arcade de verdad.</figcaption></figure>
+    </div>
+
+    <div class="tl-item">
+      <div class="when"><span class="tag">Billar</span><span class="date">3 de diciembre</span></div>
+      <h2>Billar de simulador</h2>
+      <ul>
+        <li><strong>Física real:</strong> efecto en tres dimensiones, desvío del taco, rebotes con efecto en las bandas y
+          bocas de tronera de verdad.</li>
+        <li><strong>Golpes avanzados:</strong> massé, salto y pifia si golpeas muy al borde.</li>
+        <li><strong>Rival:</strong> bola 8 contra otro jugador o contra la máquina, en tres niveles de dificultad.</li>
+        <li><strong>Al apuntar:</strong> cámara baja detrás de la blanca, mano del puente en primera persona y paño con textura real.</li>
+        <li><strong>Taquero de pared</strong> con ocho tacos que se cogen y se dejan.</li>
+      </ul>
+      <figure class="shot"><img src="{{ cap }}03-billar.jpg" alt="Mesa de billar en el local" loading="lazy">
+        <figcaption>Una mesa de billar añadida desde el editor, ya en la partida.</figcaption></figure>
+    </div>
+
+    <div class="tl-item">
+      <div class="when"><span class="tag">Editor</span><span class="date">1 y 2 de diciembre</span></div>
+      <h2>Un editor de locales a lo grande</h2>
+      <ul>
+        <li><strong>Interfaz rediseñada</strong> como la de un programa de diseño: herramientas Mover/Rotar/Escalar,
+          inspector, catálogo y atajos.</li>
+        <li><strong>Salas a medida:</strong> altura de techo, puertas a medida, giro de salas, escaleras, ventanas con vista a
+          la calle, tuberías, apliques y cuadros con lamparita.</li>
+        <li><strong>▶ Probar:</strong> entra en lo que estás diseñando sin guardarlo.</li>
+        <li><strong>Pub irlandés:</strong> barra artesanal de granito y latón, fachada «THE VICE ROOM», fotos antiguas y friso de madera.</li>
+      </ul>
+      <div class="gallery">
+        <figure class="shot"><img src="{{ img }}editor.jpg" alt="Editor de distribuciones" loading="lazy"><figcaption>El editor de distribuciones.</figcaption></figure>
+        <figure class="shot"><img src="{{ img }}planta.jpg" alt="Planta de las salas en el editor" loading="lazy"><figcaption>La planta: salas, aseos y sala de baile.</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="when"><span class="tag">Sprint</span><span class="date">30 nov – 1 dic</span></div>
+      <h2>Dardos de competición y un sprint de 30 mejoras</h2>
+      <ul>
+        <li><strong>Máquina VICE DARTS:</strong> créditos, 301/501/701, de 1 a 4 jugadores o contra la máquina, respiración y
+          modo concentración con latidos, y el último dardo a cámara lenta.</li>
+        <li><strong>Chat:</strong> «escribiendo…», menciones con aviso, comandos, enlaces e historial.</li>
+        <li><strong>Juegos nuevos:</strong> skee-ball y shuffleboard jugables, con récords locales.</li>
+        <li><strong>Más que hacer en el local:</strong> pecera que hay que cuidar, muebles con cajones y puertas, bebidas
+          que se apoyan en cualquier mesa y pasos con sonido.</li>
+        <li><strong>Personaje:</strong> estilos rápidos y tres ranuras para guardar tus aspectos.</li>
+      </ul>
+      <figure class="shot"><img src="{{ cap }}02-salon.jpg" alt="Partida de futbolín en el salón" loading="lazy">
+        <figcaption>Futbolín, sofá y tele en el salón del local.</figcaption></figure>
+    </div>
+
+    <div class="tl-item release">
+      <div class="when"><span class="tag new">Versión 0.3.0</span><span class="date">27 de noviembre</span></div>
+      <h2>Primera versión pública y nace la web</h2>
+      <ul>
+        <li><strong>Primera descarga pública</strong>, con actualización automática desde el menú del juego.</li>
+        <li><strong>Esta web</strong>, con el vídeo y el blog.</li>
+        <li><strong>Varias distribuciones del local</strong> para elegir al abrir la sala.</li>
+        <li><strong>En esos días también llegaron:</strong> air hockey, futbolín con física propia, rueda de gestos,
+          espejos con reflejo real, clientes que entran y salen y juegos de mesa de estantería.</li>
+      </ul>
+      <figure class="shot"><img src="{{ img }}menu-salas.jpg" alt="Menú de selección de sala" loading="lazy">
+        <figcaption>Elegir el local: cada sala con su miniatura animada.</figcaption></figure>
+    </div>
+
+    <div class="tl-item">
+      <div class="when"><span class="tag">Juegos</span><span class="date">23 y 24 de noviembre</span></div>
+      <h2>Ajedrez, parchís, pinball y un cine de verdad</h2>
+      <ul>
+        <li><strong>Ajedrez</strong> con todas las reglas y un rival que piensa sus jugadas; <strong>parchís</strong> con las reglas de siempre.</li>
+        <li><strong>Pinball:</strong> dos mesas originales, <em>Galaxia Turbo</em> y <em>Fiebre Tropical</em>, con multibola, jackpots y tilt.</li>
+        <li><strong>Cine:</strong> proyector con haz de luz, público que come palomitas y vídeos de YouTube sincronizados para todos.</li>
+        <li><strong>Sonido por salas:</strong> lo que suena en una sala no se oye en las demás.</li>
+        <li><strong>Personaje y controles:</strong> caras con expresiones y boca que habla, más peinados, ropa y gafas, y soporte de mando.</li>
+      </ul>
+      <div class="gallery">
+        <figure class="shot"><img src="{{ img }}pinball.jpg" alt="Las dos mesas de pinball" loading="lazy"><figcaption>Galaxia Turbo y Fiebre Tropical.</figcaption></figure>
+        <figure class="shot"><img src="{{ cap }}06-cine.jpg" alt="Sala de cine con público" loading="lazy"><figcaption>El cine, con su público.</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="when"><span class="tag">El club crece</span><span class="date">21 y 22 de noviembre</span></div>
+      <h2>Póker, discoteca y salas que se construyen</h2>
+      <ul>
+        <li><strong>Póker</strong> Texas Hold'em con crupier y sillones chester.</li>
+        <li><strong>Sala de baile</strong> con DJ, pista LED, luces y láseres.</li>
+        <li><strong>Salas a medida:</strong> el local deja de ser fijo y se pueden añadir y ampliar salas.</li>
+        <li><strong>Aseos</strong> con puertas y luces automáticas.</li>
+        <li><strong>NPC que charlan</strong> con bocadillos, pizarras escritas a tiza y búsqueda de salas en la red local.</li>
+      </ul>
+      <div class="gallery">
+        <figure class="shot"><img src="{{ cap }}04-poker.jpg" alt="Mesa de póker con el crupier" loading="lazy"><figcaption>La mesa de póker, con Víctor de crupier.</figcaption></figure>
+        <figure class="shot"><img src="{{ cap }}05-baile.jpg" alt="Sala de baile" loading="lazy"><figcaption>La sala de baile.</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="when"><span class="tag">Inicio</span><span class="date">6 y 7 de noviembre</span></div>
+      <h2>Nace ViceRoom</h2>
+      <ul>
+        <li><strong>El punto de partida:</strong> un club en 3D con su barra, un taco de billar y la tecla E para interactuar con todo.</li>
+        <li><strong>Desde el primer día:</strong> multijugador, chat, tele con música y ajustes.</li>
+        <li><strong>Ambiente:</strong> ventiladores, neones que parpadean y un reloj con la hora real.</li>
+      </ul>
+      <figure class="shot"><img src="{{ img }}billar-original.jpg" alt="El billar original del local" loading="lazy">
+        <figcaption>El billar junto a la entrada, uno de los primeros rincones del club.</figcaption></figure>
+    </div>
+
+  </div>
+  <p class="back"><a href="{{ '/blog/' | relative_url }}">← Novedades</a></p>
+</section>

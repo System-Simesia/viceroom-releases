@@ -33,12 +33,12 @@ layout: default
       <p>Una sala principal con barra y camarero, una discoteca y un cine. Cada rincón tiene algo que hacer.</p>
     </div>
     <div class="features">
-      <div class="feature"><span class="num">01</span><h3>Mesas de juego</h3><p>Billar de bola 8 con física real, dardos 501, póker, futbolín, ajedrez y parchís.</p></div>
+      <div class="feature"><span class="num">01</span><h3>Mesas de juego</h3><p>Billar con física de simulador y rival máquina, dardos VICE DARTS (301/501/701), póker, futbolín, air hockey, ajedrez y parchís.</p></div>
       <div class="feature"><span class="num">02</span><h3>Recreativas y pinball</h3><p>Recreativas con emulador para jugar clásicos arcade con amigos en la misma máquina, pinballs, skee-ball y más.</p></div>
       <div class="feature"><span class="num">03</span><h3>La barra</h3><p>Siéntate en un taburete, pide algo al camarero y charla con quien esté por allí.</p></div>
       <div class="feature"><span class="num">04</span><h3>Discoteca</h3><p>Pista de baile con su DJ y su música, sincronizada para todos.</p></div>
       <div class="feature"><span class="num">05</span><h3>Cine y tele</h3><p>Poned un vídeo de YouTube y vedlo todos a la vez en la pantalla grande.</p></div>
-      <div class="feature"><span class="num">06</span><h3>A tu manera</h3><p>Crea tu personaje y elige o diseña la distribución del local.</p></div>
+      <div class="feature"><span class="num">06</span><h3>A tu manera</h3><p>Crea tu personaje con todo detalle y diseña tu propio local con el editor: salas, materiales, muebles y decoración.</p></div>
     </div>
   </div>
 </section>
@@ -95,6 +95,7 @@ layout: default
       {% for post in site.posts limit: 3 %}{% include news-card.html post=post latest=forloop.first %}{% endfor %}
     </div>
     <a class="more" href="{{ '/blog/' | relative_url }}">Ver todas las novedades →</a>
+    <a class="more" href="{{ '/diario/' | relative_url }}" style="margin-left: 28px">Diario de desarrollo →</a>
   </div>
 </section>
 {% endif %}
