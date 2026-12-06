@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Un mes construyendo ViceRoom: del primer taco al club completo"
-date: 2026-12-06 20:00:00 +0100
+date: 2026-12-06 02:45:00 +0100
 ---
 ViceRoom cumple un mes de desarrollo, y estrenamos **[diario de desarrollo]({{ '/diario/' | relative_url }})**: una línea de
 tiempo con todo lo que ha ido entrando en el juego, desde la primera barra con un taco de billar hasta el club de hoy.
