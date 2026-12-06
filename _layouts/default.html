@@ -41,6 +41,42 @@
   </footer>
 
   <script>
+    // Animaciones: aparición al desplazarse, luz que sigue al ratón y parpadeo del logo
+    (function () {
+      var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var sel = '.section-head, .feature, .panel, .news-card, .shots a, .tl-item, .stat, figure.shot, .gallery, .cta h2, .cta .btn, .page > h1, .page > .eyebrow, .diary .intro, .post > p, .post > ul, .post > h2';
+      var els = [].slice.call(document.querySelectorAll(sel));
+      if (!still && 'IntersectionObserver' in window) {
+        // Escalonado dentro de cada grupo de tarjetas
+        els.forEach(function (el) {
+          var p = el.parentElement, i = p ? [].indexOf.call(p.children, el) : 0;
+          if (p && p.children.length > 1 && /features|news|shots|steps|stats|gallery/.test(p.className)) el.style.setProperty('--d', (Math.min(i, 6) * 0.09) + 's');
+          if (!el.closest('.hero')) el.classList.add('reveal');
+        });
+        document.documentElement.classList.add('js');
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        els.forEach(function (el) { io.observe(el); });
+      }
+      document.addEventListener('pointermove', function (ev) {
+        var c = ev.target.closest && ev.target.closest('.feature, .news-card, .panel, .stat');
+        if (!c) return;
+        var r = c.getBoundingClientRect();
+        c.style.setProperty('--mx', (ev.clientX - r.left) + 'px');
+        c.style.setProperty('--my', (ev.clientY - r.top) + 'px');
+      });
+      var logo = document.querySelector('.hero .logo');
+      if (logo && !still) {
+        (function next() {
+          setTimeout(function () {
+            if (logo.animate) logo.animate([{ opacity: 1 }, { opacity: .35 }, { opacity: 1 }, { opacity: .55 }, { opacity: 1 }], { duration: 450, easing: 'steps(1, end)' });
+            next();
+          }, 6000 + Math.random() * 9000);
+        })();
+      }
+    })();
+
     // Versión, fecha y tamaño de la última release (API pública de GitHub)
     (function () {
       var els = document.querySelectorAll('[data-release]');

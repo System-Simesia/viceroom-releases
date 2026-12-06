@@ -255,3 +255,116 @@ footer a:hover { color: var(--cyan); }
   .brand img.name { display: none; }
   .hero { padding-top: 44px; }
 }
+
+/* ===================== Animación =====================
+   Todo se desactiva si el sistema pide menos movimiento (al final). */
+
+/* Fondo: la rejilla avanza despacio y dos halos de color flotan */
+body::before { animation: grid-move 6s linear infinite; }
+@keyframes grid-move { to { background-position: 0 48px, 0 0; } }
+body::after {
+  content: ""; position: fixed; inset: -20%; z-index: -2; pointer-events: none;
+  background:
+    radial-gradient(500px 360px at 20% 30%, rgba(0, 243, 252, .07), transparent 70%),
+    radial-gradient(520px 380px at 80% 60%, rgba(255, 2, 219, .07), transparent 70%);
+  animation: halo-drift 22s ease-in-out infinite alternate;
+}
+@keyframes halo-drift {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(6%, -4%) scale(1.08); }
+  100% { transform: translate(-5%, 5%) scale(.96); }
+}
+
+/* Logo de la portada: se enciende como un neón y luego respira */
+.hero .logo { animation: neon-on 1.6s steps(1, end) both, neon-breathe 4.5s ease-in-out 1.6s infinite; }
+@keyframes neon-on {
+  0% { opacity: 0; } 10% { opacity: .9; } 14% { opacity: .1; } 22% { opacity: 1; } 26% { opacity: .25; }
+  34% { opacity: 1; } 60% { opacity: .7; } 64% { opacity: 1; } 100% { opacity: 1; }
+}
+@keyframes neon-breathe {
+  0%, 100% { filter: drop-shadow(0 0 14px rgba(0, 243, 252, .22)) drop-shadow(0 0 22px rgba(255, 2, 219, .12)); }
+  50% { filter: drop-shadow(0 0 26px rgba(0, 243, 252, .45)) drop-shadow(0 0 40px rgba(255, 2, 219, .3)); }
+}
+/* Parpadeo suelto de vez en cuando, como un tubo viejo: lo hace el script */
+
+/* Entrada escalonada de la portada */
+.hero .eyebrow, .hero h1, .hero .lead, .hero .actions, .hero .release {
+  animation: rise .9s cubic-bezier(.2, .7, .2, 1) both;
+}
+.hero .eyebrow { animation-delay: .5s; }
+.hero h1 { animation-delay: .65s; }
+.hero .lead { animation-delay: .8s; }
+.hero .actions { animation-delay: .95s; }
+.hero .release { animation-delay: 1.05s; }
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+
+/* Degradados que se desplazan: texto destacado, líneas neón, botones y bordes */
+.hero h1 em, .stat b { background-size: 200% 100%; animation: grad-slide 6s ease-in-out infinite alternate; }
+.neon-line, .top::after, footer::before { background-size: 200% 100%; animation: grad-slide 5s ease-in-out infinite alternate; }
+@keyframes grad-slide { from { background-position: 0% 0; } to { background-position: 100% 0; } }
+.neon-line::after { animation: dot-pulse 1.8s ease-in-out infinite; }
+@keyframes dot-pulse {
+  0%, 100% { box-shadow: 0 0 8px var(--magenta); transform: scale(1); }
+  50% { box-shadow: 0 0 18px var(--magenta), 0 0 30px rgba(255, 2, 219, .6); transform: scale(1.25); }
+}
+
+/* Botones: un brillo cruza de vez en cuando y la luz late */
+.btn { overflow: hidden; animation: btn-glow 3.2s ease-in-out infinite; }
+.btn::after {
+  content: ""; position: absolute; top: -50%; bottom: -50%; left: -60%; width: 40%; z-index: -1;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .16), transparent);
+  transform: skewX(-20deg); animation: shine 4.5s ease-in-out infinite;
+}
+.btn-ghost, .btn-ghost::after { animation: none; }
+.btn-ghost::after { display: none; }
+@keyframes shine { 0%, 60% { left: -60%; } 85%, 100% { left: 130%; } }
+@keyframes btn-glow {
+  0%, 100% { box-shadow: 0 0 18px rgba(0, 243, 252, .22), 0 0 28px rgba(255, 2, 219, .14); }
+  50% { box-shadow: 0 0 28px rgba(0, 243, 252, .42), 0 0 46px rgba(255, 2, 219, .3); }
+}
+
+/* Marco del vídeo con el neón girando alrededor */
+@property --ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.video { background: conic-gradient(from var(--ang, 0deg), var(--cyan), var(--blue), #e234f8, var(--magenta), var(--cyan)); }
+.hero .video { animation: rise .9s cubic-bezier(.2, .7, .2, 1) 1.2s both, spin-border 8s linear infinite; }
+@keyframes spin-border { to { --ang: 360deg; } }
+
+/* Tarjetas: luz que sigue al ratón (la posición la pone el script) */
+.feature, .news-card, .panel, .stat { position: relative; overflow: hidden; }
+.feature::after, .news-card::after, .panel::after, .stat::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .25s;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 243, 252, .13), transparent 60%);
+}
+.feature:nth-child(even)::after { background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 2, 219, .12), transparent 60%); }
+.feature:hover::after, .news-card:hover::after, .panel:hover::after, .stat:hover::after { opacity: 1; }
+.feature .num { display: inline-block; transition: transform .3s; }
+.feature:hover .num { transform: scale(1.15) rotate(-4deg); }
+
+/* Capturas: se acercan un poco al pasar el ratón */
+.shots a, figure.shot { display: block; overflow: hidden; border-radius: 12px; }
+.shots img, figure.shot img { transition: transform .6s cubic-bezier(.2, .7, .2, 1), filter .3s; }
+.shots a:hover img, figure.shot:hover img { transform: scale(1.04); filter: brightness(1.08) saturate(1.1); }
+figure.shot figcaption { padding: 0 2px; }
+
+/* Icono de la llamada final: flota */
+.cta img { animation: float 5s ease-in-out infinite; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.brand img.icon { transition: transform .4s; }
+.brand:hover img.icon { transform: rotate(-8deg) scale(1.08); }
+
+/* Diario: el punto de cada etapa late al aparecer */
+.tl-item.in::before { animation: dot-ping 1.2s ease-out 1; }
+.tl-item.release.in::before { animation: dot-ping 1.2s ease-out 1, release-glow 2.4s ease-in-out 1.2s infinite; }
+@keyframes dot-ping { 0% { box-shadow: 0 0 0 0 rgba(0, 243, 252, .8); } 100% { box-shadow: 0 0 0 18px rgba(0, 243, 252, 0); } }
+@keyframes release-glow { 0%, 100% { box-shadow: 0 0 10px rgba(255, 2, 219, .6); } 50% { box-shadow: 0 0 22px rgba(255, 2, 219, 1); } }
+
+/* Aparición al desplazarse (solo con JavaScript: sin él, todo se ve normal) */
+.js .reveal { opacity: 0; transform: translateY(34px); transition: opacity .8s cubic-bezier(.2, .7, .2, 1), transform .8s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--d, 0s); }
+.js .reveal.in { opacity: 1; transform: none; }
+.js .tl-item.reveal { transform: translateX(-24px); }
+.js .tl-item.reveal.in { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
+}
